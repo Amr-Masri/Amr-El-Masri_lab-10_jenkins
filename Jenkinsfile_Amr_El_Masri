@@ -28,11 +28,26 @@ pipeline {
                 }
             }
         }
+        stage('Coverage') {
+            steps {
+                script {
+                    bat "call ${VIRTUAL_ENV}\\Scripts\\activate && coverage run -m pytest"
+                    bat "call ${VIRTUAL_ENV}\\Scripts\\activate && coverage report -m"
+                }
+            }
+        }
+        stage('Security Scan') {
+            steps {
+                script {
+                    bat "call ${VIRTUAL_ENV}\\Scripts\\activate && bandit -r app.py"
+                }
+            }
+        }
         stage('Deploy') {
             steps {
                 script {
-                    // Deployment logic, e.g., pushing to a remote server
                     echo "Deploying application..."
+                    bat "call ${VIRTUAL_ENV}\\Scripts\\activate && python deploy.py"
                 }
             }
         }
